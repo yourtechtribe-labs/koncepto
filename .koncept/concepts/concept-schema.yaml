@@ -36,12 +36,11 @@ invariants:
     severity: medium
 
 risks_if_broken:
-  - YAML parses but doesn't conform — runtime errors at indexer or MCP server.
+  - YAML parses but doesn't conform — runtime errors at indexer or CLI.
   - Type drift between schema and consumers (parser, search, indexer).
 
 related_concepts:
   - filesystem-storage
-  - mcp-tool-contract
 
 tags:
   - koncepto

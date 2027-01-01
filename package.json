@@ -1,7 +1,7 @@
 {
   "name": "koncepto",
   "version": "0.0.0",
-  "description": "Semantic concept graph MCP server for codebases — what your code means, not just what it does.",
+  "description": "Semantic concept graph for codebases: what your code means, not just what it does.",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,16 +18,16 @@
     "prettier": "3.8.3",
     "typescript": "5.9.3",
     "typescript-eslint": "8.60.0",
-    "vitest": "4.1.7"
+    "vitest": "4.1.11"
   },
   "packageManager": "pnpm@11.0.8",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "license": "MIT",
-  "homepage": "https://github.com/yourtechtribe-labs/koncept-mcp",
+  "homepage": "https://github.com/yourtechtribe-labs/koncepto",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourtechtribe-labs/koncept-mcp"
+    "url": "https://github.com/yourtechtribe-labs/koncepto"
   }
 }
