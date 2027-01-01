@@ -2,7 +2,9 @@
 
 > A semantic concept graph for codebases: what your code **means**, not just what it does. Check it before and after you edit, from the terminal, CI or a coding agent.
 
-[![Status](https://img.shields.io/badge/status-pre--alpha-orange)]() [![License](https://img.shields.io/badge/license-MIT-blue)]() [![npm](https://img.shields.io/npm/v/@yourtechtribe-labs/koncept-cli)](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yourtechtribe-labs/koncepto/badge)](https://scorecard.dev/viewer/?uri=github.com/yourtechtribe-labs/koncepto)
+[![Status](https://img.shields.io/badge/status-pre--alpha-orange)]() [![License](https://img.shields.io/badge/license-MIT-blue)]() [![npm](https://img.shields.io/npm/v/@yourtechtribe-labs/koncept-cli/alpha)](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli)
+
+<img src="./docs/demo.svg" width="640" alt="Animated terminal demo: before an agent edits src/refunds.ts, 'koncepto affected' warns that code booking a ledger entry must also clear the balance cache. The edit drops that line and 'koncepto check' fails; the line goes back and it passes.">
 
 <img src="./docs/demo.svg" width="640" alt="Animated terminal demo: before an agent edits src/refunds.ts, 'koncepto affected' warns that code booking a ledger entry must also clear the balance cache. The edit drops that line and 'koncepto check' fails; the line goes back and it passes.">
 
