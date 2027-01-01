@@ -1,12 +1,12 @@
 name: release
 
-# Publishes all 3 packages to npm with provenance attestations,
+# Publishes both packages to npm with provenance attestations,
 # using GitHub Actions OIDC trusted publishing (no NPM_TOKEN needed).
 #
 # Trigger: push of a tag matching v*.
 # Prereq: configure trusted publisher on npmjs.com for each package
 # (Settings → Publishing → Trusted publisher → GitHub Actions),
-# pointing to repo `yourtechtribe-labs/koncept-mcp` and workflow file
+# pointing to repo `yourtechtribe-labs/koncepto` and workflow file
 # `release.yml`.
 
 on:
@@ -61,54 +61,10 @@ jobs:
 
       - name: Publish (dry-run)
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
-        run: pnpm -r publish --dry-run --tag alpha --no-git-checks --access public
+        run: pnpm -r publish --dry-run --tag latest --no-git-checks --access public
 
       - name: Publish to npm with provenance
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
-        run: pnpm -r publish --tag alpha --no-git-checks --access public --provenance
+        run: pnpm -r publish --tag latest --no-git-checks --access public --provenance
         env:
           NPM_CONFIG_PROVENANCE: 'true'
-
-      # MCP registry sync. Runs only on real publishes (tag push or
-      # explicit non-dry workflow_dispatch). Auths via OIDC — no token
-      # needed. Re-syncs server.json to match the tag, then publishes.
-      - name: Install mcp-publisher
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
-        run: |
-          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
-
-      - name: Sync server.json version with package.json
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
-        working-directory: packages/koncept-mcp-server
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          export V="$VERSION"
-          node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('server.json','utf8'));j.version=process.env.V;j.packages[0].version=process.env.V;fs.writeFileSync('server.json',JSON.stringify(j,null,2)+'\n')"
-          cat server.json
-
-      # The MCP registry checks the version on npm, and npm takes ~1 min to
-      # serve a release it has just accepted: without this wait the publish
-      # below failed with "version ... was not found (status: 404)" on
-      # v0.2.0-alpha.8 and v0.2.0-alpha.9, and the job had to be re-run.
-      - name: Wait until npm serves the new version
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
-        working-directory: packages/koncept-mcp-server
-        run: |
-          NAME=$(node -p "require('./package.json').name")
-          VERSION=$(node -p "require('./package.json').version")
-          for i in $(seq 1 40); do
-            if [ "$(npm view "$NAME@$VERSION" version --prefer-online 2>/dev/null)" = "$VERSION" ]; then
-              echo "$NAME@$VERSION visible on npm after ~$((i * 15)) s"
-              exit 0
-            fi
-            sleep 15
-          done
-          echo "::error::$NAME@$VERSION not visible on npm after 10 min"
-          exit 1
-
-      - name: Publish to MCP registry (GitHub OIDC)
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
-        working-directory: packages/koncept-mcp-server
-        run: |
-          ${GITHUB_WORKSPACE}/mcp-publisher login github-oidc
-          ${GITHUB_WORKSPACE}/mcp-publisher publish

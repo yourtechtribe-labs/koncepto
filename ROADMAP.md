@@ -4,6 +4,8 @@ Pre-alpha. Schema and tool surface are still in flux. Pin to a specific
 version (`@yourtechtribe-labs/koncept-cli@0.1.0-alpha.3`) if you depend on it
 in your own pipeline; the `@alpha` tag will keep moving forward.
 
+> The MCP server was retired in `0.2.0-alpha.11`; items below that mention it are history.
+
 ## v0.1.0-alpha.x — schema iteration (now)
 
 Latest: **`v0.1.0-alpha.3`** ([npm](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli)).
@@ -62,4 +64,4 @@ Setting expectations explicitly:
 ## Contributing
 
 The repo is open and MIT-licensed. Issues and PRs welcome at
-[github.com/yourtechtribe-labs/koncept-mcp](https://github.com/yourtechtribe-labs/koncept-mcp/issues).
+[github.com/yourtechtribe-labs/koncepto](https://github.com/yourtechtribe-labs/koncepto/issues).

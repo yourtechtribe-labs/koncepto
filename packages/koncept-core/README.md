@@ -1,6 +1,6 @@
 # @yourtechtribe-labs/koncept-core
 
-> Core schema, parser, and indexer for [koncepto](https://github.com/yourtechtribe-labs/koncept-mcp) — semantic concept graphs for codebases.
+> Core schema, parser, and indexer for [koncepto](https://github.com/yourtechtribe-labs/koncepto) — semantic concept graphs for codebases.
 
 **Status**: pre-alpha (`v0.2.0-alpha.0`).
 
@@ -12,7 +12,7 @@
 - **Search API** for in-memory queries over the index
 - **Path helpers** for cross-platform path normalization
 
-This is the runtime foundation. End users normally interact with [`@yourtechtribe-labs/koncept-cli`](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli) or [`@yourtechtribe-labs/koncept-mcp-server`](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-mcp-server) and don't import this directly.
+This is the runtime foundation. End users normally interact with [`@yourtechtribe-labs/koncept-cli`](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli) and don't import this directly.
 
 ## Install
 
@@ -37,4 +37,4 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Repository
 
-Source, issues, and full docs at [github.com/yourtechtribe-labs/koncept-mcp](https://github.com/yourtechtribe-labs/koncept-mcp).
+Source, issues, and full docs at [github.com/yourtechtribe-labs/koncepto](https://github.com/yourtechtribe-labs/koncepto).

@@ -1,19 +1,19 @@
 # @yourtechtribe-labs/koncept-cli
 
-> CLI for [koncepto](https://github.com/yourtechtribe-labs/koncept-mcp) — initialize, verify (with auto-link suggestions), list, link, and impact analysis (`affected`) on `.koncept/` semantic concept graphs.
+> CLI for [koncepto](https://github.com/yourtechtribe-labs/koncepto) — initialize, verify (with auto-link suggestions), list, link, and impact analysis (`affected`) on `.koncept/` semantic concept graphs.
 
-**Status**: pre-alpha (`v0.2.0-alpha.0`).
+**Status**: pre-alpha.
 
 ## Install
 
 ```bash
-pnpm add -D @yourtechtribe-labs/koncept-cli@alpha
+pnpm add -D @yourtechtribe-labs/koncept-cli
 ```
 
 Or run one-off via `npx`:
 
 ```bash
-npx -y @yourtechtribe-labs/koncept-cli@alpha <command>
+npx -y @yourtechtribe-labs/koncept-cli <command>
 ```
 
 ## Commands
@@ -65,7 +65,7 @@ npx koncepto affected --files=src/auth.ts,src/db.ts
 
 #### `--for-task <text|@file>`: only the invariants that apply to the change
 
-A file can take part in a concept whose invariants have nothing to do with the change you are about to make, and an agent that reads an unrelated rule as a constraint may refuse the fix ([#58](https://github.com/yourtechtribe-labs/koncept-mcp/issues/58)). With `--for-task`, the candidates are still found by file; then an LLM judges, one invariant at a time, whether it constrains the described task, quoting the invariant and the task. The CLI checks both quotes are literal substrings (whitespace-normalized): a verdict whose quotes do not check out, an `unsure`, or a `no` is left out, and each is counted apart.
+A file can take part in a concept whose invariants have nothing to do with the change you are about to make, and an agent that reads an unrelated rule as a constraint may refuse the fix ([#58](https://github.com/yourtechtribe-labs/koncepto/issues/58)). With `--for-task`, the candidates are still found by file; then an LLM judges, one invariant at a time, whether it constrains the described task, quoting the invariant and the task. The CLI checks both quotes are literal substrings (whitespace-normalized): a verdict whose quotes do not check out, an `unsure`, or a `no` is left out, and each is counted apart.
 
 ```bash
 npx koncepto affected --files=src/shipments.ts --for-task "Archive a refunded order"
@@ -99,7 +99,6 @@ With `claude-code`, the judge runs with no tools (it can read and edit nothing),
 
 ## Companion package
 
-Pair this CLI with [`@yourtechtribe-labs/koncept-mcp-server`](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-mcp-server) to expose your concept graph to AI coding agents (Claude Code, Cursor, etc.) over MCP.
 
 ## License
 
@@ -107,4 +106,4 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Repository
 
-Source, issues, and full docs at [github.com/yourtechtribe-labs/koncept-mcp](https://github.com/yourtechtribe-labs/koncept-mcp).
+Source, issues, and full docs at [github.com/yourtechtribe-labs/koncepto](https://github.com/yourtechtribe-labs/koncepto).

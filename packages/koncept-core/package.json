@@ -1,6 +1,6 @@
 {
   "name": "@yourtechtribe-labs/koncept-core",
-  "version": "0.2.0-alpha.10",
+  "version": "0.2.0-alpha.11",
   "description": "Core schema, parser, and indexer for koncepto semantic concept graphs.",
   "keywords": [
     "yaml",
@@ -24,7 +24,7 @@
     "README.md"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "build": "tsc",
@@ -33,22 +33,22 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "glob": "13.0.6",
+    "glob": "15.0.14",
     "yaml": "2.9.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "publishConfig": {
     "access": "public",
     "tag": "alpha"
   },
   "license": "MIT",
-  "homepage": "https://github.com/yourtechtribe-labs/koncept-mcp#readme",
+  "homepage": "https://github.com/yourtechtribe-labs/koncepto#readme",
   "bugs": {
-    "url": "https://github.com/yourtechtribe-labs/koncept-mcp/issues"
+    "url": "https://github.com/yourtechtribe-labs/koncepto/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourtechtribe-labs/koncept-mcp",
+    "url": "https://github.com/yourtechtribe-labs/koncepto",
     "directory": "packages/koncept-core"
   }
 }

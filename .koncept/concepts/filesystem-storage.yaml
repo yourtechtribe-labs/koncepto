@@ -9,7 +9,7 @@ description: |
   `koncepto verify`; it is not source-of-truth and is regenerable from the YAML
   files at any time. This decision keeps the registry diffable, mergeable, and
   reviewable in PRs without a database, and lets agents read concepts without
-  starting the MCP server.
+  running the CLI.
 
 source_of_truth:
   symbol: indexConcepts
@@ -56,7 +56,6 @@ risks_if_broken:
 
 related_concepts:
   - concept-schema
-  - mcp-tool-contract
 
 tags:
   - koncepto

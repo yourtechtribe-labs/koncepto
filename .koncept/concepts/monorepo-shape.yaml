@@ -1,11 +1,11 @@
 id: monorepo-shape
-name: Monorepo shape (3 packages, no vertical slice)
+name: Monorepo shape (2 packages, no vertical slice)
 type: architectural-decision
 status: active
 description: |
-  koncepto is a pnpm workspace with exactly three packages — `koncept-core`,
-  `koncept-mcp-server`, `koncept-cli` — published independently to npm under
-  the `@yourtechtribe-labs` scope. It is a library + protocol server + CLI,
+  koncepto is a pnpm workspace with exactly two packages — `koncept-core` and
+  `koncept-cli` — published independently to npm under
+  the `@yourtechtribe-labs` scope. It is a library + CLI,
   not an application. The `src/features/<feature>/handler.ts` vertical-slice
   pattern (which fits app-style projects) is explicitly rejected here: there
   are no features, no routes, no shared `domain/` layer. Each package's
@@ -26,20 +26,17 @@ participants:
   - file: packages/koncept-core/package.json
     role: writer
     purpose: Core library — Zod schema, parser, indexer, search
-  - file: packages/koncept-mcp-server/package.json
-    role: writer
-    purpose: MCP stdio server — depends on koncept-core
   - file: packages/koncept-cli/package.json
     role: writer
     purpose: CLI — depends on koncept-core; entrypoint for init/verify/list/link
   - file: README.md
     role: docs
-    purpose: Public-facing description of the 3-package shape and quickstart
+    purpose: Public-facing description of the 2-package shape and quickstart
 
 invariants:
-  - id: three-packages-only
+  - id: two-packages-only
     description: |
-      The workspace contains exactly the three packages above. New top-level
+      The workspace contains exactly the two packages above. New top-level
       packages require an ADR; do not add `koncept-<x>` opportunistically.
     severity: medium
   - id: no-vertical-slice
@@ -56,19 +53,18 @@ invariants:
     severity: high
   - id: core-has-no-runtime-deps-on-server
     description: |
-      `koncept-core` depends on neither `koncept-mcp-server` nor `koncept-cli`.
-      The dependency arrows point from server/cli into core, never the reverse.
+      `koncept-core` does not depend on `koncept-cli`.
+      The dependency arrow points from cli into core, never the reverse.
     severity: high
 
 risks_if_broken:
   - Vertical-slice refactor would invalidate every concept's participant paths and break dogfooding.
-  - Cyclic deps (server → core → cli) prevent independent npm publishing of core.
+  - Cyclic deps (core → cli → core) prevent independent npm publishing of core.
   - A shared `domain/` layer duplicates what concepts already express, and ages worse than YAML.
 
 related_concepts:
   - concept-schema
   - filesystem-storage
-  - mcp-tool-contract
 
 tags:
   - koncepto
@@ -77,7 +73,7 @@ tags:
   - anti-pattern
 
 created: 2026-05-08
-last_updated: 2026-05-08
+last_updated: 2027-01-01
 captured_by: claude-code/koncepto-day-4/dogfood
 references:
   - README.md § Architecture

@@ -1,30 +1,24 @@
 # koncepto
 
-> Semantic concept graph MCP server for codebases — what your code **means**, not just what it does.
+> A semantic concept graph for codebases: what your code **means**, not just what it does. Check it before and after you edit, from the terminal, CI or a coding agent.
 
-[![Status](https://img.shields.io/badge/status-pre--alpha-orange)]() [![License](https://img.shields.io/badge/license-MIT-blue)]() [![pnpm](https://img.shields.io/badge/pnpm-workspace-yellow)]() [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yourtechtribe-labs/koncept-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/yourtechtribe-labs/koncept-mcp)
+[![Status](https://img.shields.io/badge/status-pre--alpha-orange)]() [![License](https://img.shields.io/badge/license-MIT-blue)]() [![npm](https://img.shields.io/npm/v/@yourtechtribe-labs/koncept-cli)](https://www.npmjs.com/package/@yourtechtribe-labs/koncept-cli) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yourtechtribe-labs/koncepto/badge)](https://scorecard.dev/viewer/?uri=github.com/yourtechtribe-labs/koncepto)
 
 ## What
 
-Code graphs (Aider repomap, GitNexus, Sourcegraph) capture **structural** relations: who imports who, who calls who. They miss **semantic** invariants — the cross-cutting concepts that live in code not related by imports:
+Code graphs (Aider repomap, GitNexus, Sourcegraph) capture **structural** relations: who imports who, who calls who. They miss **semantic** invariants, the cross-cutting rules that live in code not related by imports:
 
 - "Fix B" lives in 7 files but isn't a function or a class
 - "All UI counting workload must exclude manual-override participants"
 - "Sector value strings must match `SectorAssignment.sector` keys exactly"
 
-`koncepto` is the curated semantic layer. Concepts in YAML, queryable via MCP tools, read at Step 0 before editing.
-
-## Status
-
-**Pre-alpha** (`v0.1.0-alpha.3` on npm). Schema and tool surface may break before `0.1.0` final. See [roadmap](./ROADMAP.md).
-
-Dogfooded against this repo itself: 5 concepts in [.koncept/concepts/](./.koncept/concepts/) cover the schema, the registry, the MCP tool contract, the monorepo shape, and the kebab-id naming convention. `pnpm dogfood` = `koncepto verify` against its own registry.
+`koncepto` is the curated semantic layer: concepts in YAML, versioned with your code, queried and enforced by a CLI.
 
 ## Quickstart
 
 ```bash
 # Install in your project
-pnpm add -D @yourtechtribe-labs/koncept-cli@alpha
+pnpm add -D @yourtechtribe-labs/koncept-cli
 
 # Bootstrap
 npx koncepto init
@@ -32,19 +26,32 @@ npx koncepto init
 # Write a concept (YAML)
 $EDITOR .koncept/concepts/my-concept.yaml
 
-# Verify
+# Validate the registry and run the static checks
 npx koncepto verify
 
-# Register MCP server (Claude Code)
-claude mcp add --scope user koncepto -- \
-  npx -y @yourtechtribe-labs/koncept-mcp-server@alpha "$PWD"
+# Before editing: which concepts and invariants does this change touch?
+npx koncepto affected --files=src/billing/cache.ts
 ```
+
+Without installing: `npx -y @yourtechtribe-labs/koncept-cli <command>`. There is no unscoped `koncepto` package on npm.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `init` | Creates `.koncept/` |
+| `verify` | Validates every concept, runs the static checks, writes the index |
+| `list`, `link` | Browse the registry, add a file to a concept |
+| `affected` | Concepts and invariants touched by a diff; `--for-task` keeps only those that apply to a task (LLM judge) |
+| `check` | Runs the executable check of each invariant |
+| `review` | LLM review of the invariants that have no executable check |
+| `lint-naming` | Flags new uses of a naming alias a concept forbids (LLM judge) |
+
+The judge used by `--for-task`, `review` and `lint-naming` is the Anthropic API (`ANTHROPIC_API_KEY`) or your Claude Code plan (`--judge claude-code`). Details in the [CLI README](./packages/koncept-cli/README.md).
 
 ## Enforced invariants
 
-An invariant is **advisory** by default — surfaced to agents via `koncept_for_file`,
-but never evaluated. Give it a `check` and it becomes an **enforced gate** that
-`koncepto verify` fails on:
+An invariant is **advisory** by default: `affected` surfaces it, but nothing evaluates it. Give it a `check` and it becomes an **enforced gate** that `koncepto verify` fails on:
 
 ```yaml
 invariants:
@@ -59,20 +66,21 @@ invariants:
       then: "CacheInvalidationService|on_full_sync"
 ```
 
-Static kinds (`implication`, `symbol_present`, `forbidden`, `grep`) run on
-`koncepto verify` by default (fast, read-only; `--no-checks` to skip). The shell
-escape hatch (`kind: command`) runs only on `koncepto check`. This turns a
-"completion-contract" concept into both the checklist **and** its enforcement gate —
-the loose end can't be skipped under momentum.
+Static kinds (`implication`, `symbol_present`, `forbidden`, `grep`) run on `koncepto verify` by default (fast, read-only; `--no-checks` to skip). The shell escape hatch (`kind: command`) runs only on `koncepto check`.
+
+## Status
+
+**Pre-alpha.** Schema and command surface may break before `0.1.0` final. See the [roadmap](./ROADMAP.md). The repo uses koncepto on itself: see [.koncept/concepts/](./.koncept/concepts/); `pnpm dogfood` runs `koncepto verify` against it.
+
+The MCP server that shipped up to `0.2.0-alpha.10` (`koncept-mcp-server`) is retired: the CLI does more, works the same in CI and needs no server registration.
 
 ## Architecture
 
-3 packages under pnpm workspace:
+Two packages in a pnpm workspace:
 
-- `@yourtechtribe-labs/koncept-core` — Zod schema, YAML parser, indexer
-- `@yourtechtribe-labs/koncept-mcp-server` — MCP stdio server (4 tools)
-- `@yourtechtribe-labs/koncept-cli` — `init`, `verify`, `list`, `link`
+- `@yourtechtribe-labs/koncept-core`: Zod schema, YAML parser, indexer, checks
+- `@yourtechtribe-labs/koncept-cli`: the `koncepto` command
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).

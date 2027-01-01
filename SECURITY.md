@@ -15,7 +15,7 @@ koncepto is pre-alpha. The latest published `0.1.0-alpha.x` is the only version 
 
 Use GitHub's Private Vulnerability Reporting:
 
-→ https://github.com/yourtechtribe-labs/koncept-mcp/security/advisories/new
+→ https://github.com/yourtechtribe-labs/koncepto/security/advisories/new
 
 This sends an encrypted advisory only the maintainers can see. It also gives you a private fork to propose a fix if you have one.
 
@@ -36,8 +36,7 @@ We won't ghost you. If we can't reproduce or fix it, we'll say so explicitly.
 
 **In scope:**
 
-- The `@yourtechtribe-labs/koncept-core`, `koncept-mcp-server`, and `koncept-cli` packages on npm.
-- The MCP server's tool surface (input validation, tool isolation, read-only contract).
+- The `@yourtechtribe-labs/koncept-core` and `koncept-cli` packages on npm.
 - The YAML parser and indexer (path traversal in participant file resolution, prototype pollution, ReDoS in cross-ref resolution).
 
 **Out of scope:**

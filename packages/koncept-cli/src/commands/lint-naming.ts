@@ -3,9 +3,7 @@
  *
  * Deterministic pre-filter (collectNamingCandidates over the diff's ADDED
  * lines) → LLM-judge (--judge: API key or Claude Code) → advisory by default;
- * `--strict` gates on a real violation. Inside an AI agent you DON'T use this
- * command: the MCP tool `koncept_lint_naming` returns the candidates and the
- * agent judges them with its own LLM (no key).
+ * `--strict` gates on a real violation.
  */
 
 import {
@@ -72,7 +70,6 @@ export async function runLintNaming(ctx: CommandContext): Promise<number> {
     return 0
   }
 
-  // Inside an AI agent, the koncept_lint_naming MCP tool needs no judge at all.
   const judge = judgeLlmOrReport('lint-naming', ctx.flags.judge, opts.model)
   if (judge === null) return 2
 
