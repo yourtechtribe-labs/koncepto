@@ -6,7 +6,6 @@
 
 <img src="./docs/demo.svg" width="640" alt="Animated terminal demo: before an agent edits src/refunds.ts, 'koncepto affected' warns that code booking a ledger entry must also clear the balance cache. The edit drops that line and 'koncepto check' fails; the line goes back and it passes.">
 
-<img src="./docs/demo.svg" width="640" alt="Animated terminal demo: before an agent edits src/refunds.ts, 'koncepto affected' warns that code booking a ledger entry must also clear the balance cache. The edit drops that line and 'koncepto check' fails; the line goes back and it passes.">
 
 ## What
 
